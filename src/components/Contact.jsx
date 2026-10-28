@@ -35,7 +35,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="bg-ink text-paper">
+    <section id="contact" className="border-t border-line bg-panel">
       <div className="mx-auto grid max-w-6xl gap-16 px-6 py-24 sm:px-10 lg:grid-cols-2 lg:py-32">
         <div>
           <h2 className="display-md text-[clamp(3.2rem,8vw,6.5rem)]">Write to Sasidhar</h2>
@@ -68,7 +68,7 @@ export default function Contact() {
           </div>
         </div>
 
-        <form onSubmit={onSubmit} className="space-y-8 self-end [--color-line:color-mix(in_srgb,var(--color-paper)_30%,transparent)]">
+        <form onSubmit={onSubmit} className="space-y-8 self-end [--color-line:color-mix(in_srgb,var(--color-ink)_28%,transparent)]">
           <label className="block">
             <span className="text-[15px] opacity-70">Your name</span>
             <input name="name" required autoComplete="name" className={field} />
@@ -85,7 +85,7 @@ export default function Contact() {
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="border border-brass px-8 py-3.5 text-[15px] tracking-wide text-paper transition-colors hover:bg-brass hover:text-ink disabled:opacity-60"
+              className="border border-brass px-8 py-3.5 text-[15px] tracking-wide text-ink transition-colors hover:bg-brass hover:text-paper disabled:opacity-60"
             >
               {status === 'sending' ? 'Sending message' : 'Send message'}
             </button>

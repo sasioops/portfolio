@@ -1,36 +1,11 @@
 @import 'tailwindcss';
 
 /*
-  Tokens. Espresso brown, warm stone paper and an aged-brass accent.
-  Tailwind v4 turns each --color-* into utilities (bg-paper, text-brass ...),
-  so the dark palette only redefines the variables.
+  Tokens. Espresso brown background, ivory text and an aged-brass accent.
+  The site always uses this palette, whatever the visitor's system theme.
+  Tailwind v4 turns each --color-* into utilities (bg-paper, text-ink ...).
 */
 @theme {
-  --color-paper: #efebe6;
-  --color-panel: #e5ded5;
-  --color-ink: #2b1d15;
-  --color-muted: #6f5e51;
-  --color-line: #d6cbbf;
-  --color-brass: #8f6c2e;
-  --color-brass-soft: #b8935a;
-
-  --font-serif: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
-  --font-sans: 'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --color-paper: #1e1510;
-    --color-panel: #2a1e17;
-    --color-ink: #efe6da;
-    --color-muted: #ae9d8d;
-    --color-line: #3e2f25;
-    --color-brass: #c9a66b;
-    --color-brass-soft: #a88754;
-    color-scheme: dark;
-  }
-}
-:root[data-theme='dark'] {
   --color-paper: #1e1510;
   --color-panel: #2a1e17;
   --color-ink: #efe6da;
@@ -38,8 +13,12 @@
   --color-line: #3e2f25;
   --color-brass: #c9a66b;
   --color-brass-soft: #a88754;
-  color-scheme: dark;
+
+  --font-serif: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
+  --font-sans: 'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;
 }
+
+:root { color-scheme: dark; }
 
 :root {
   box-sizing: border-box;
@@ -84,16 +63,7 @@ body::before {
   on a dark background reads thinner, so dark mode adds a little weight.
 */
 :root {
-  --serif-weight: 460;
-  --serif-weight-display: 420;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --serif-weight: 500;
-    --serif-weight-display: 450;
-  }
-}
-:root[data-theme='dark'] {
+  /* Light text on a dark background reads thinner, so the serif runs a touch heavier. */
   --serif-weight: 500;
   --serif-weight-display: 450;
 }
