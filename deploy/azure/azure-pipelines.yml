@@ -1,0 +1,45 @@
+# Builds the Vite portfolio and deploys it to NGINX on the same VM.
+# Runs on a self-hosted agent installed on the VM (Agent pool: Default).
+# Each deploy goes into its own release folder; "current" points at the live one.
+
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  name: Default
+
+variables:
+  SITE_DIR: /var/www/portfolio
+  SITE_DOMAIN: sasidharsinfo.com
+  KEEP_RELEASES: 5
+
+steps:
+  - checkout: self
+    clean: true
+
+  - script: |
+      set -e
+      node -v
+      npm ci
+      npm run build
+    displayName: Install and build
+
+  - script: |
+      set -e
+      RELEASE="$(SITE_DIR)/releases/$(Build.BuildId)"
+      mkdir -p "$RELEASE"
+      cp -r dist/. "$RELEASE"/
+      ln -sfn "$RELEASE" "$(SITE_DIR)/current"
+      echo "Live release: $RELEASE"
+      # Keep the newest releases for rollback, remove the rest
+      ls -1dt $(SITE_DIR)/releases/* | tail -n +$(( $(KEEP_RELEASES) + 1 )) | xargs -r rm -rf
+    displayName: Deploy release
+
+  - script: |
+      set -e
+      code=$(curl -s -o /dev/null -w "%{http_code}" https://$(SITE_DOMAIN)/)
+      echo "HTTPS status: $code"
+      test "$code" = "200"
+    displayName: Smoke test
