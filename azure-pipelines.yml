@@ -56,7 +56,7 @@ stages:
                       docker rename portfolio portfolio-prev
                     fi
 
-                    docker run -d --name portfolio --restart unless-stopped -p 80:80 "$IMAGE"
+                    docker run -d --name portfolio --restart unless-stopped -p 127.0.0.1:8080:80 "$IMAGE"
                   displayName: Start new version
 
 
