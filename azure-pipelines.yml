@@ -1,11 +1,28 @@
-trigger: none
+trigger:
+  branches:
+    include:
+      - main
 
-pool:
-  vmImage: ubuntu-latest
+variables:
+  imageRepository: portfolio
+  tag: $(Build.BuildId)
 
-steps:
-  - script: |
-      echo "Hello from Microsoft's agent"
-      uname -a
-      docker --version
-    displayName: Check the agent
+stages:
+  - stage: Build
+    displayName: Build and push image
+    jobs:
+      - job: Build
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - task: Docker@2
+            displayName: Build and push to ACR
+            inputs:
+              containerRegistry: acr-connection
+              repository: $(imageRepository)
+              command: buildAndPush
+              Dockerfile: Dockerfile
+              tags: |
+                $(tag)
+                latest 
+  
