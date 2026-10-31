@@ -42,11 +42,11 @@ stages:
                 - task: Docker@2
                   displayName: Log in to ACR
                   inputs:
-                    commands: login
+                    command: login
                     containerRegistry: acr-connection
                 - script: |
                     set -e
-                    IMAGE:"$(registry)/$(imageRepository):$(tag)"
+                    IMAGE="$(registry)/$(imageRepository):$(tag)"
                     echo "Deploying $IMAGE"
                     docker pull "$IMAGE"
                     # Keep the running version aside, in case we need to roll back
