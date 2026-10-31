@@ -4,6 +4,7 @@ trigger:
       - main
 
 variables:
+  registry: sasidharportfolioacr.azurecr.io
   imageRepository: portfolio
   tag: $(Build.BuildId)
 
@@ -25,4 +26,38 @@ stages:
               tags: |
                 $(tag)
                 latest 
-  
+  - stage: Deploy
+    displayName: Deploy to vmImage
+    dependsOn: Build
+    jobs:
+      - deployment: DeployVM
+        displayName: Deploy to portfolio-vm
+        environment:
+          name: production
+          resourceType: VirtualMachine
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: Docker@2
+                  displayName: Log in to ACR
+                  inputs:
+                    commands: login
+                    containerRegistry: acr-connection
+                - script: |
+                    set -e
+                    IMAGE:"$(registry)/$(imageRepository):$(tag)"
+                    echo "Deploying $IMAGE"
+                    docker pull "$IMAGE"
+                    # Keep the running version aside, in case we need to roll back
+                    if docker ps -a --format '{{.Names}}' | grep -qx portfolio; then
+                      docker rm -f portfolio-prev 2>/dev/null || true
+                      docker stop portfolio
+                      docker rename portfolio portfolio-prev
+                    fi
+
+                    docker run -d --name portfolio --restart unless-stopped -p 80:80 "$IMAGE"
+                  displayName: Start new version
+
+
+              
