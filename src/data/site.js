@@ -3,7 +3,7 @@
 export const profile = {
   firstName: 'Sasidhar',
   lastName: 'Behara',
-  role: 'DevOps engineer',
+  role: 'DevOps Engineer',
   location: 'Hyderabad, Telangana',
   email: 'beharasasi28@gmail.com',
   linkedin: 'https://www.linkedin.com/in/satyaram-sasidhar-behara-7b952b20b/',
